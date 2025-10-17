@@ -1,0 +1,13 @@
+from django.contrib import admin
+from .models import Client, Order
+
+@admin.register(Client)
+class ClientAdmin(admin.ModelAdmin):
+    list_display = ['name', 'company', 'email', 'phone', 'created_at']
+    search_fields = ['name', 'company', 'email']
+
+@admin.register(Order)
+class OrderAdmin(admin.ModelAdmin):
+    list_display = ['title', 'client', 'amount', 'status', 'created_by', 'created_at']
+    list_filter = ['status', 'created_at']
+    search_fields = ['title', 'client__name']
